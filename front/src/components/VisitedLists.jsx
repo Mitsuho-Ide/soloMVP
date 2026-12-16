@@ -1,40 +1,38 @@
+import { Button, ScrollArea, Table, Title } from "@mantine/core";
+
 export function VisitedLists({ visits }) {
-  // console.log(
-  //   visits.map((visit) => {
-  //     return (
-  //       <tr key={visit.id}>
-  //         <td>{visit.japanese_name}</td>
-  //         <td>{visit.rating}</td>
-  //         <td>{visit.comment}</td>
-  //         <td>{visit.visited_at}</td>
-  //       </tr>
-  //     );
-  //   }),
-  // );
   return (
-    <table>
-      <thead>
-        <tr>
-          <th>都道府県</th>
-          <th>評価</th>
-          <th>コメント</th>
-          <th>訪問日</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        {visits.length >= 1 &&
-          visits.map((visit) => {
-            return (
-              <tr key={visit.id}>
-                <td>{visit.japanese_name}</td>
-                <td>{visit.rating}</td>
-                <td>{visit.memo}</td>
-                <td>{visit.visited_at}</td>
-              </tr>
-            );
-          })}
-      </tbody>
-    </table>
+    <div>
+      <Title order={3}>訪問先リスト</Title>
+      <Table.ScrollContainer minWidth={300} maxHeight={300}>
+        <Table striped highlightOnHover withColumnBorders withTableBorder>
+          <Table.Thead>
+            <Table.Tr>
+              <Table.Th>都道府県</Table.Th>
+              <Table.Th>評価</Table.Th>
+              <Table.Th>コメント</Table.Th>
+              <Table.Th>訪問日</Table.Th>
+              <Table.Th></Table.Th>
+            </Table.Tr>
+          </Table.Thead>
+          <Table.Tbody>
+            {visits.length >= 1 &&
+              visits.map((visit) => {
+                return (
+                  <Table.Tr key={visit.id}>
+                    <Table.Td>{visit.japanese_name}</Table.Td>
+                    <Table.Td>{visit.rating}</Table.Td>
+                    <Table.Td>{visit.memo}</Table.Td>
+                    <Table.Td>{visit.visited_at}</Table.Td>
+                    <Table.Td>
+                      <Button color="gray">削除</Button>
+                    </Table.Td>
+                  </Table.Tr>
+                );
+              })}
+          </Table.Tbody>
+        </Table>
+      </Table.ScrollContainer>
+    </div>
   );
 }
