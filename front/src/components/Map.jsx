@@ -26,9 +26,6 @@ export function Map({
   };
 
   return (
-    <>
-      <div dangerouslySetInnerHTML={{ __html: map }} onClick={handleClick} />
-      <div>{selectedPrefectureCode}</div>
-    </>
+    <div dangerouslySetInnerHTML={{ __html: map }} onClick={handleClick} />
   );
 }

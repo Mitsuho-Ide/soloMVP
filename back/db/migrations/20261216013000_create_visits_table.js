@@ -5,8 +5,8 @@
 exports.up = async function (knex) {
   await knex.schema.createTable("visits", (table) => {
     table.increments("id").primary();
-    table.integer("user_id").references("users.id").notNullable();
-    table.integer("prefecture_id").references("prefectures.id").notNullable();
+    table.integer("users_id").references("users.id").notNullable();
+    table.integer("prefectures_id").references("prefectures.id").notNullable();
     table.integer("rating").notNullable();
     table.string("memo");
     table.date("visited_at");

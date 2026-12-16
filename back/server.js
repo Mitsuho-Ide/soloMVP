@@ -8,8 +8,43 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, "/public")));
 
 app.get("/api/visits", async (req, res) => {
-  const visits = await db.select().from("visits");
+  const visits = await db
+    .select()
+    .from("visits")
+    .join("prefectures", "prefectures_id", "prefectures.id");
   res.send(visits);
+});
+
+app.post("/api/visits", async (req, res) => {
+  const visits = await db("visits")
+    .insert({
+      users_id: req.users_id,
+      prefectures_id: req.prefectures_id,
+      rating: req.rating,
+      memo: req.memo,
+      visited_at: req.visited_at,
+    })
+    .returning();
+  res.status(201).send(visits);
+});
+
+app.put("/api/visits", async (req, res) => {
+  const visits = await db("visits")
+    .update({
+      users_id: req.users_id,
+      prefectures_id: req.prefectures_id,
+      rating: req.rating,
+      memo: req.memo,
+      visited_at: req.visited_at,
+    })
+    .where("id", req.id)
+    .returning();
+  res.status(201).send(visits);
+});
+
+app.delete("/api/visits", async (req, res) => {
+  const visits = await db("visits").delete().where("id", req.id).returning();
+  res.status(200).send(visits);
 });
 
 app.get("/api/prefectures", async (req, res) => {
