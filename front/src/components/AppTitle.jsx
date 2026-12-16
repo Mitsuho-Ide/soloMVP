@@ -1,9 +1,14 @@
-import { Title } from "@mantine/core";
+import { Box, Button, Group, Title } from "@mantine/core";
 
 export function AppTitle() {
   return (
-    <div>
-      <Title order={1}>あしあと47</Title>
-    </div>
+    <Box pb={20}>
+      <header>
+        <Group justify="space-between" h="100%">
+          <Title order={1}>あしあと47</Title>
+          <Button>Logout</Button>
+        </Group>
+      </header>
+    </Box>
   );
 }

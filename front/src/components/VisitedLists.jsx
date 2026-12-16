@@ -1,6 +1,26 @@
 import { Button, ScrollArea, Table, Title } from "@mantine/core";
+import { useEffect, useState } from "react";
 
-export function VisitedLists({ visits }) {
+export function VisitedLists({ visits, setIsChanged, setEditId }) {
+  const [deleteId, setDeleteId] = useState(-1);
+
+  useEffect(() => {
+    if (deleteId !== -1) {
+      fetch("/api/visits", {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          id: deleteId,
+        }),
+      }).then(() => {
+        setDeleteId(-1);
+        setIsChanged(true);
+      });
+    }
+  }, [deleteId]);
+
   return (
     <div>
       <Title order={3}>訪問先リスト</Title>
@@ -17,15 +37,23 @@ export function VisitedLists({ visits }) {
           </Table.Thead>
           <Table.Tbody>
             {visits.length >= 1 &&
-              visits.map((visit) => {
+              visits.map((visit, index) => {
                 return (
-                  <Table.Tr key={visit.id}>
+                  <Table.Tr
+                    key={visit.id}
+                    onClick={() => setEditId(visits[index].id)}
+                  >
                     <Table.Td>{visit.japanese_name}</Table.Td>
                     <Table.Td>{visit.rating}</Table.Td>
                     <Table.Td>{visit.memo}</Table.Td>
                     <Table.Td>{visit.visited_at}</Table.Td>
                     <Table.Td>
-                      <Button color="gray">削除</Button>
+                      <Button
+                        color="gray"
+                        onClick={() => setDeleteId(visits[index].id)}
+                      >
+                        削除
+                      </Button>
                     </Table.Td>
                   </Table.Tr>
                 );

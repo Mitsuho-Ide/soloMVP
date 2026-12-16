@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import "./Map.css";
 
 export function Map({
   map,
@@ -26,6 +27,10 @@ export function Map({
   };
 
   return (
-    <div dangerouslySetInnerHTML={{ __html: map }} onClick={handleClick} />
+    <div
+      dangerouslySetInnerHTML={{ __html: map }}
+      onClick={handleClick}
+      style={{ flexShrink: 0, width: "800px" }}
+    />
   );
 }

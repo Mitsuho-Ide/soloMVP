@@ -2,13 +2,13 @@ import { useEffect } from "react";
 import { useState } from "react";
 import {
   Button,
+  Center,
   Fieldset,
   Group,
-  Input,
-  JsonInput,
+  Paper,
   Rating,
+  Stack,
   Textarea,
-  TextInput,
   Title,
 } from "@mantine/core";
 import { DatePicker } from "@mantine/dates";
@@ -17,11 +17,15 @@ export function AddList({
   prefectures,
   selectedPrefectureCode,
   setSelectedPrefectureCode,
+  setIsChanged,
+  editId,
+  setEditId,
 }) {
   const [selectedPrefectureName, setSelectedPrefectureName] = useState(null);
   const [rating, setRating] = useState(null);
   const [date, setDate] = useState("");
   const [comment, setComment] = useState("");
+  const [isRegistratePushed, setIsRegistratePushed] = useState(false);
 
   useEffect(() => {
     if (prefectures.length >= 1 && selectedPrefectureCode) {
@@ -33,6 +37,32 @@ export function AddList({
     }
   }, [selectedPrefectureCode]);
 
+  useEffect(() => {
+    if (isRegistratePushed) {
+      fetch("/api/visits", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          users_id: 1,
+          prefectures_id: selectedPrefectureCode,
+          rating: rating,
+          memo: comment,
+          visited_at: date,
+        }),
+      }).then(() => {
+        setSelectedPrefectureName(null);
+        setSelectedPrefectureCode(null);
+        setRating(null);
+        setDate("");
+        setComment("");
+        setIsChanged(true);
+        setIsRegistratePushed(false);
+      });
+    }
+  }, [isRegistratePushed]);
+
   const cancelPrefecture = () => {
     setSelectedPrefectureName(null);
     setSelectedPrefectureCode(null);
@@ -41,46 +71,56 @@ export function AddList({
     setComment("");
   };
 
-  console.log(date);
-  console.log(rating);
-  console.log(comment);
+  console.log(editId);
+
   return (
     <>
       {selectedPrefectureName ? (
         <div>
           <Fieldset>
             <Title order={2}>{selectedPrefectureName}</Title>
-            <div>
-              <Title order={6}>訪問日</Title>
-              <DatePicker value={date} onChange={setDate} />
-            </div>
-            <div>
-              <Title order={6}>評価</Title>
-              <Rating
-                label="評価"
-                size="lg"
-                value={rating}
-                onChange={setRating}
-              />
-            </div>
-            <Textarea
-              label="コメント"
-              placeholder="旅行の思い出を記入してください。"
-              autosize
-              minRows={4}
-              value={comment}
-              onChange={(e) => setComment(e.target.value)}
-            />
-            <Group>
+            <Group grow>
+              <div>
+                <Title order={6}>訪問日</Title>
+                <DatePicker value={date} onChange={setDate} size="xs" />
+              </div>
+              <Stack justify="flex-start">
+                <div>
+                  <Title order={6}>評価</Title>
+                  <Rating
+                    label="評価"
+                    size="lg"
+                    value={rating}
+                    onChange={setRating}
+                  />
+                </div>
+                <Textarea
+                  label="コメント"
+                  placeholder="旅行の思い出を記入してください。"
+                  autosize
+                  minRows={5}
+                  value={comment}
+                  onChange={(e) => setComment(e.target.value)}
+                />
+              </Stack>
+            </Group>
+            <Group justify="flex-end">
               <Button color="gray" onClick={cancelPrefecture}>
                 キャンセル
               </Button>
-              <Button color="orange">登録</Button>
+              <Button
+                color="orange"
+                onClick={() => setIsRegistratePushed(true)}
+              >
+                登録
+              </Button>
             </Group>
           </Fieldset>
         </div>
       ) : (
-        <div>都道府県を選択してください。</div>
+        <Paper maw={1000} withBorder radius="lg">
+          <Center h={300}>都道府県を選択してください。</Center>
+        </Paper>
       )}
     </>
   );

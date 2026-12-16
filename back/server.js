@@ -9,7 +9,12 @@ app.use(express.static(path.join(__dirname, "/public")));
 
 app.get("/api/visits", async (req, res) => {
   const visits = await db
-    .select()
+    .select(
+      "visits.*",
+      "prefectures.name",
+      "prefectures.japanese_name",
+      "prefectures.region",
+    )
     .from("visits")
     .join("prefectures", "prefectures_id", "prefectures.id");
   res.send(visits);
@@ -18,11 +23,11 @@ app.get("/api/visits", async (req, res) => {
 app.post("/api/visits", async (req, res) => {
   const visits = await db("visits")
     .insert({
-      users_id: req.users_id,
-      prefectures_id: req.prefectures_id,
-      rating: req.rating,
-      memo: req.memo,
-      visited_at: req.visited_at,
+      users_id: req.body.users_id,
+      prefectures_id: req.body.prefectures_id,
+      rating: req.body.rating,
+      memo: req.body.memo,
+      visited_at: req.body.visited_at,
     })
     .returning();
   res.status(201).send(visits);
@@ -31,11 +36,11 @@ app.post("/api/visits", async (req, res) => {
 app.put("/api/visits", async (req, res) => {
   const visits = await db("visits")
     .update({
-      users_id: req.users_id,
-      prefectures_id: req.prefectures_id,
-      rating: req.rating,
-      memo: req.memo,
-      visited_at: req.visited_at,
+      users_id: req.body.users_id,
+      prefectures_id: req.body.prefectures_id,
+      rating: req.body.rating,
+      memo: req.body.memo,
+      visited_at: req.body.visited_at,
     })
     .where("id", req.id)
     .returning();
@@ -43,7 +48,11 @@ app.put("/api/visits", async (req, res) => {
 });
 
 app.delete("/api/visits", async (req, res) => {
-  const visits = await db("visits").delete().where("id", req.id).returning();
+  console.log(req.body);
+  const visits = await db("visits")
+    .delete()
+    .where("id", req.body.id)
+    .returning();
   res.status(200).send(visits);
 });
 
