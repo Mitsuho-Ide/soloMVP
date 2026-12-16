@@ -1,4 +1,4 @@
-.counter {
+/* .counter {
   font-size: 16px;
   padding: 5px 10px;
   border-radius: 5px;
@@ -181,4 +181,22 @@
     right: 0;
     border-right-color: var(--border);
   }
+} */
+
+.geolonia-svg-map {
+  max-width: 800px;
+}
+
+.geolonia-svg-map .prefecture {
+  fill: #f7f7f7;
+  stroke: #666666;
+  cursor: pointer;
+}
+
+.geolonia-svg-map .prefecture:hover {
+  fill: red;
+}
+
+.geolonia-svg-map .boundary-line {
+  stroke: #999999;
 }
