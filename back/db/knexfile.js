@@ -20,9 +20,9 @@ module.exports = {
       user: process.env.DB_USER || "user",
       password: process.env.DB_PASSWORD,
     },
-    // migrations: {
-    //   directory: "./data/migrations",
-    // },
-    // seeds: { directory: "./data/seeds" },
+    migrations: {
+      directory: "./migrations",
+    },
+    seeds: { directory: "./seeds" },
   },
 };
