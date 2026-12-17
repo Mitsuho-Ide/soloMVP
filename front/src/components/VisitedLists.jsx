@@ -10,6 +10,7 @@ export function VisitedLists({
   setRating,
   setDate,
   setComment,
+  userId,
 }) {
   const [deleteId, setDeleteId] = useState(-1);
 
@@ -22,6 +23,7 @@ export function VisitedLists({
         },
         body: JSON.stringify({
           id: deleteId,
+          users_id: userId,
         }),
       }).then(() => {
         setDeleteId(-1);
@@ -31,7 +33,6 @@ export function VisitedLists({
   }, [deleteId]);
 
   const prefectureEdit = (visit) => {
-    console.log(visit);
     setEditId(visit.id);
     setSelectedPrefectureCode(visit.prefecture_id);
     setSelectedPrefectureName(visit.japanese_name);

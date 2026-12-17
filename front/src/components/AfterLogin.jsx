@@ -6,7 +6,7 @@ import { VisitedLists } from "./VisitedLists";
 import { useState } from "react";
 import { Center, Group, Text } from "@mantine/core";
 
-export function AfterLogin({}) {
+export function AfterLogin({ userId }) {
   const [map, setMap] = useState("");
   const [selectedPrefectureCode, setSelectedPrefectureCode] = useState(null);
   const [prefectures, setPrefectures] = useState({});
@@ -29,7 +29,7 @@ export function AfterLogin({}) {
   }, []);
 
   useEffect(() => {
-    fetch("/api/visits")
+    fetch(`/api/visits/${userId}`)
       .then((res) => res.json())
       .then((data) => setVisits(data))
       .then(() => setIsChanged(false));
@@ -62,6 +62,7 @@ export function AfterLogin({}) {
             setDate={setDate}
             comment={comment}
             setComment={setComment}
+            userId={userId}
           />
           <VisitedLists
             visits={visits}
@@ -72,6 +73,7 @@ export function AfterLogin({}) {
             setRating={setRating}
             setDate={setDate}
             setComment={setComment}
+            userId={userId}
           />
           <ArchivementRate visits={visits} />
         </div>

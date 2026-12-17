@@ -2,7 +2,7 @@ import { Box, Button, Group, Title } from "@mantine/core";
 import rogoImg from "../assets/megulog_rogo.png";
 import { useEffect, useState } from "react";
 
-export function AppTitle({ pageStatus, setPageStatus }) {
+export function AppTitle({ pageStatus, setPageStatus, setUserId }) {
   const [isLogoutClicked, setIsLogoutClicked] = useState(false);
 
   useEffect(() => {
@@ -18,6 +18,7 @@ export function AppTitle({ pageStatus, setPageStatus }) {
           throw { error: "ログアウトに失敗しました。" };
         }
         setIsLogoutClicked(false);
+        setUserId(-1);
         setPageStatus("login");
       });
     }

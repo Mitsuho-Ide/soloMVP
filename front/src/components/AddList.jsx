@@ -28,6 +28,7 @@ export function AddList({
   setDate,
   comment,
   setComment,
+  userId,
 }) {
   const [isRegistratePushed, setIsRegistratePushed] = useState(false);
 
@@ -61,7 +62,7 @@ export function AddList({
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            users_id: 1,
+            users_id: userId,
             prefectures_id: selectedPrefectureCode,
             rating: rating,
             memo: comment,
@@ -78,7 +79,7 @@ export function AddList({
           },
           body: JSON.stringify({
             id: editId,
-            users_id: 1,
+            users_id: userId,
             prefectures_id: selectedPrefectureCode,
             rating: rating,
             memo: comment,
@@ -99,8 +100,6 @@ export function AddList({
     setComment("");
     setEditId(-1);
   };
-
-  console.log(editId);
 
   return (
     <>

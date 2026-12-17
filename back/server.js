@@ -28,7 +28,6 @@ const requireAuth = (req, res, next) => {
       message: "ログインが必要です",
     });
   }
-
   next();
 };
 
@@ -89,6 +88,7 @@ app.post("/api/users/register", async (req, res) => {
 
     res.status(201).json({
       message: "ログイン成功",
+      id: insertedUser[0].id,
     });
   });
 });
@@ -126,6 +126,7 @@ app.post("/api/users/login", async (req, res) => {
 
     res.json({
       message: "ログイン成功",
+      id: user.id,
     });
   });
 });
@@ -139,7 +140,7 @@ app.get("/api/users/me", (req, res) => {
   }
 
   res.json({
-    userId: req.session.userId,
+    id: req.session.userId,
   });
 });
 
@@ -161,7 +162,13 @@ app.post("/api/users/logout", (req, res) => {
   });
 });
 
-app.get("/api/visits", async (req, res) => {
+app.get("/api/visits/:id", requireAuth, async (req, res) => {
+  const id = Number(req.params.id);
+  if (id !== req.session.userId) {
+    return res.status(401).json({
+      message: "不正なアクセスです。",
+    });
+  }
   const visits = await db
     .select(
       "visits.*",
@@ -170,11 +177,17 @@ app.get("/api/visits", async (req, res) => {
       "prefectures.region",
     )
     .from("visits")
-    .join("prefectures", "prefectures_id", "prefectures.id");
+    .join("prefectures", "prefectures_id", "prefectures.id")
+    .where("users_id", id);
   res.send(visits);
 });
 
-app.post("/api/visits", async (req, res) => {
+app.post("/api/visits", requireAuth, async (req, res) => {
+  if (req.body.users_id !== req.session.userId) {
+    return res.status(401).json({
+      message: "不正なアクセスです。",
+    });
+  }
   const visits = await db("visits")
     .insert({
       users_id: req.body.users_id,
@@ -187,7 +200,12 @@ app.post("/api/visits", async (req, res) => {
   res.status(201).send(visits);
 });
 
-app.put("/api/visits", async (req, res) => {
+app.put("/api/visits", requireAuth, async (req, res) => {
+  if (req.body.users_id !== req.session.userId) {
+    return res.status(401).json({
+      message: "不正なアクセスです。",
+    });
+  }
   const visits = await db("visits")
     .update({
       users_id: req.body.users_id,
@@ -201,7 +219,12 @@ app.put("/api/visits", async (req, res) => {
   res.status(201).send(visits);
 });
 
-app.delete("/api/visits", async (req, res) => {
+app.delete("/api/visits", requireAuth, async (req, res) => {
+  if (req.body.users_id !== req.session.userId) {
+    return res.status(401).json({
+      message: "不正なアクセスです。",
+    });
+  }
   const visits = await db("visits")
     .delete()
     .where("id", req.body.id)
@@ -209,7 +232,7 @@ app.delete("/api/visits", async (req, res) => {
   res.status(200).send(visits);
 });
 
-app.get("/api/prefectures", async (req, res) => {
+app.get("/api/prefectures", requireAuth, async (req, res) => {
   const prefectures = await db.select().from("prefectures");
   res.send(prefectures);
 });

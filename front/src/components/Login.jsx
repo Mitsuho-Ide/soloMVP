@@ -10,7 +10,7 @@ import {
 } from "@mantine/core";
 import { useEffect, useState } from "react";
 
-export function Login({ setPageStatus }) {
+export function Login({ setPageStatus, setUserId }) {
   const [userName, setUserName] = useState("");
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
@@ -33,17 +33,22 @@ export function Login({ setPageStatus }) {
           name: userName,
           password: password,
         }),
-      }).then((res) => {
-        if (res.status === 401) {
+      })
+        .then((res) => {
+          if (res.status === 401) {
+            setIsLoginClicked(false);
+            setErrorMessage("ユーザーIDかパスワードが間違っています。");
+            throw { error: "ユーザーIDかパスワードが間違っています。" };
+          }
+          return res.json();
+        })
+        .then((data) => {
           setIsLoginClicked(false);
-          setErrorMessage("ユーザーIDかパスワードが間違っています。");
-          throw { error: "ユーザーIDかパスワードが間違っています。" };
-        }
-        setIsLoginClicked(false);
-        setUserName("");
-        setPassword("");
-        setPageStatus("afterLogin");
-      });
+          setUserName("");
+          setPassword("");
+          setUserId(data.id);
+          setPageStatus("afterLogin");
+        });
     }
   }, [isLoginClicked]);
 

@@ -10,7 +10,7 @@ import {
 } from "@mantine/core";
 import { useEffect, useState } from "react";
 
-export function Registration({ setPageStatus }) {
+export function Registration({ setPageStatus, setUserId }) {
   const [isUserRegistratePushed, setIsUserRegistratePushed] = useState(false);
   const [isRegistrationSuccess, setIsRegistrationSuccess] = useState(true);
   const [userName, setUserName] = useState("");
@@ -27,18 +27,23 @@ export function Registration({ setPageStatus }) {
           name: userName,
           password: password,
         }),
-      }).then((res) => {
-        if (res.status === 409) {
-          setIsRegistrationSuccess(false);
+      })
+        .then((res) => {
+          if (res.status === 409) {
+            setIsRegistrationSuccess(false);
+            setIsUserRegistratePushed(false);
+            throw { error: "すでに存在するIDです。" };
+          }
+          return res.json();
+        })
+        .then((data) => {
+          setIsRegistrationSuccess(true);
           setIsUserRegistratePushed(false);
-          throw { error: "すでに存在するIDです。" };
-        }
-        setIsRegistrationSuccess(true);
-        setIsUserRegistratePushed(false);
-        setUserName("");
-        setPassword("");
-        setPageStatus("afterLogin");
-      });
+          setUserName("");
+          setPassword("");
+          setUserId(data.id);
+          setPageStatus("afterLogin");
+        });
     }
   }, [isUserRegistratePushed]);
 
