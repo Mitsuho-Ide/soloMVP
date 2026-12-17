@@ -2,7 +2,8 @@
 
 訪れた都道府県を選択して、訪問日/評価/コメントを記録するWebアプリです。
 
-デモ：https://megulog.onrender.com\
+デモ：https://megulog.onrender.com \
+※直接クリックしたらブロックされることがあるので、その際はURLをコピーして貼り付けてください。
 ![アプリイメージ](front/screenshots/meguLog_img.png)
 
 ## 主な機能
