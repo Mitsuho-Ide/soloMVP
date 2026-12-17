@@ -8,7 +8,8 @@
     "dev:back": "cd back && npm run dev",
     "build": "cd front && npm install && npm run build && rm -rf ../back/public && cp -r dist ../back/public",
     "setup": "cd back && npm install && npm run reset",
-    "reset": "cd back && npm run reset"
+    "reset": "cd back && npm run reset",
+    "start": "cd back && npm run start"
   },
   "repository": {
     "type": "git",
