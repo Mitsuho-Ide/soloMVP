@@ -14,15 +14,7 @@ module.exports = {
   },
 
   production: {
-    client: "postgresql",
-    connection: {
-      database: process.env.DB_NAME || "map",
-      user: process.env.DB_USER || "user",
-      password: process.env.DB_PASSWORD,
-    },
-    migrations: {
-      directory: "./migrations",
-    },
-    seeds: { directory: "./seeds" },
+    client: "pg",
+    connection: process.env.DATABASE_URL,
   },
 };
