@@ -7,7 +7,8 @@
     "dev:front": "cd front && npm run dev",
     "dev:back": "cd back && npm run dev",
     "build": "cd front && npm install && npm run build && rm -rf ../back/public && cp -r dist ../back/public",
-    "setup": "cd back && npm install && npm run reset",
+    "setup:all": "cd front && npm install && cd ../back && npm install && npm run reset",
+    "setup:back": "cd back && npm install && npm run reset",
     "reset": "cd back && npm run reset",
     "start": "cd back && npm run start"
   },
