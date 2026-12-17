@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import mapSvg from "../assets/map-full.svg?raw";
 
 export function Map({
   map,
@@ -6,16 +7,8 @@ export function Map({
   selectedPrefectureCode,
   setSelectedPrefectureCode,
 }) {
-  const mapPath = "/src/assets/map-full.svg";
-
   useEffect(() => {
-    fetch(mapPath)
-      .then((res) => {
-        return res.text();
-      })
-      .then((data) => {
-        return setMap(data);
-      });
+    setMap(mapSvg);
   }, []);
 
   const handleClick = (e) => {
