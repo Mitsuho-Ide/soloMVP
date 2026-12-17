@@ -30,7 +30,7 @@ export function Map({
     <div
       dangerouslySetInnerHTML={{ __html: map }}
       onClick={handleClick}
-      style={{ flexShrink: 0, width: "800px" }}
+      style={{ flexShrink: 0, width: "500px" }}
     />
   );
 }

@@ -20,11 +20,15 @@ export function AddList({
   setIsChanged,
   editId,
   setEditId,
+  selectedPrefectureName,
+  setSelectedPrefectureName,
+  rating,
+  setRating,
+  date,
+  setDate,
+  comment,
+  setComment,
 }) {
-  const [selectedPrefectureName, setSelectedPrefectureName] = useState(null);
-  const [rating, setRating] = useState(null);
-  const [date, setDate] = useState("");
-  const [comment, setComment] = useState("");
   const [isRegistratePushed, setIsRegistratePushed] = useState(false);
 
   useEffect(() => {
@@ -38,28 +42,52 @@ export function AddList({
   }, [selectedPrefectureCode]);
 
   useEffect(() => {
+    const resetDatas = () => {
+      setSelectedPrefectureName(null);
+      setSelectedPrefectureCode(null);
+      setRating(null);
+      setDate("");
+      setComment("");
+      setIsChanged(true);
+      setIsRegistratePushed(false);
+      setEditId(-1);
+    };
+
     if (isRegistratePushed) {
-      fetch("/api/visits", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          users_id: 1,
-          prefectures_id: selectedPrefectureCode,
-          rating: rating,
-          memo: comment,
-          visited_at: date,
-        }),
-      }).then(() => {
-        setSelectedPrefectureName(null);
-        setSelectedPrefectureCode(null);
-        setRating(null);
-        setDate("");
-        setComment("");
-        setIsChanged(true);
-        setIsRegistratePushed(false);
-      });
+      if (editId === -1) {
+        fetch("/api/visits", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            users_id: 1,
+            prefectures_id: selectedPrefectureCode,
+            rating: rating,
+            memo: comment,
+            visited_at: date,
+          }),
+        }).then(() => {
+          resetDatas();
+        });
+      } else {
+        fetch("/api/visits", {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            id: editId,
+            users_id: 1,
+            prefectures_id: selectedPrefectureCode,
+            rating: rating,
+            memo: comment,
+            visited_at: date,
+          }),
+        }).then(() => {
+          resetDatas();
+        });
+      }
     }
   }, [isRegistratePushed]);
 
@@ -69,6 +97,7 @@ export function AddList({
     setRating(null);
     setDate("");
     setComment("");
+    setEditId(-1);
   };
 
   console.log(editId);

@@ -4,7 +4,7 @@ import { ArchivementRate } from "./ArchivementRate";
 import { Map } from "./Map";
 import { VisitedLists } from "./VisitedLists";
 import { useState } from "react";
-import { Group } from "@mantine/core";
+import { Center, Group, Text } from "@mantine/core";
 
 export function AfterLogin({}) {
   const [map, setMap] = useState("");
@@ -13,11 +13,19 @@ export function AfterLogin({}) {
   const [visits, setVisits] = useState({});
   const [isChanged, setIsChanged] = useState(true);
   const [editId, setEditId] = useState(-1);
+  const [selectedPrefectureName, setSelectedPrefectureName] = useState(null);
+  const [rating, setRating] = useState(null);
+  const [date, setDate] = useState("");
+  const [comment, setComment] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     fetch("/api/prefectures")
       .then((res) => res.json())
-      .then((data) => setPrefectures(data));
+      .then((data) => {
+        setPrefectures(data);
+        setIsLoading(false);
+      });
   }, []);
 
   useEffect(() => {
@@ -46,11 +54,24 @@ export function AfterLogin({}) {
             setIsChanged={setIsChanged}
             editId={editId}
             setEditId={setEditId}
+            selectedPrefectureName={selectedPrefectureName}
+            setSelectedPrefectureName={setSelectedPrefectureName}
+            rating={rating}
+            setRating={setRating}
+            date={date}
+            setDate={setDate}
+            comment={comment}
+            setComment={setComment}
           />
           <VisitedLists
             visits={visits}
             setIsChanged={setIsChanged}
             setEditId={setEditId}
+            setSelectedPrefectureCode={setSelectedPrefectureCode}
+            setSelectedPrefectureName={setSelectedPrefectureName}
+            setRating={setRating}
+            setDate={setDate}
+            setComment={setComment}
           />
           <ArchivementRate visits={visits} />
         </div>

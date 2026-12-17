@@ -1,0 +1,21 @@
+.geolonia-svg-map .prefecture {
+  fill: #f7f7f7;
+  stroke: #666666;
+  cursor: pointer;
+}
+
+.geolonia-svg-map .prefecture:hover {
+  fill: red;
+}
+
+.geolonia-svg-map .boundary-line {
+  stroke: #999999;
+}
+
+.rogo-image {
+  height: 100px;
+}
+
+.error-message {
+  color: red;
+}

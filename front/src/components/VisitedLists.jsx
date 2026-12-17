@@ -1,7 +1,16 @@
 import { Button, ScrollArea, Table, Title } from "@mantine/core";
 import { useEffect, useState } from "react";
 
-export function VisitedLists({ visits, setIsChanged, setEditId }) {
+export function VisitedLists({
+  visits,
+  setIsChanged,
+  setEditId,
+  setSelectedPrefectureCode,
+  setSelectedPrefectureName,
+  setRating,
+  setDate,
+  setComment,
+}) {
   const [deleteId, setDeleteId] = useState(-1);
 
   useEffect(() => {
@@ -20,6 +29,16 @@ export function VisitedLists({ visits, setIsChanged, setEditId }) {
       });
     }
   }, [deleteId]);
+
+  const prefectureEdit = (visit) => {
+    console.log(visit);
+    setEditId(visit.id);
+    setSelectedPrefectureCode(visit.prefecture_id);
+    setSelectedPrefectureName(visit.japanese_name);
+    setRating(visit.rating);
+    setDate(visit.visited_at);
+    setComment(visit.memo);
+  };
 
   return (
     <div>
@@ -41,7 +60,7 @@ export function VisitedLists({ visits, setIsChanged, setEditId }) {
                 return (
                   <Table.Tr
                     key={visit.id}
-                    onClick={() => setEditId(visits[index].id)}
+                    onClick={() => prefectureEdit(visits[index])}
                   >
                     <Table.Td>{visit.japanese_name}</Table.Td>
                     <Table.Td>{visit.rating}</Table.Td>
@@ -50,7 +69,10 @@ export function VisitedLists({ visits, setIsChanged, setEditId }) {
                     <Table.Td>
                       <Button
                         color="gray"
-                        onClick={() => setDeleteId(visits[index].id)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setDeleteId(visits[index].id);
+                        }}
                       >
                         削除
                       </Button>
