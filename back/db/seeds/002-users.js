@@ -9,7 +9,7 @@ exports.seed = async function (knex) {
     {
       name: "test",
       password_hash:
-        "$2b$12$nES3RrNH5dKJNGEUssfEkeZb1j37uwZGfbne6kvp6Y6ajVUbASgAi",
+        "$argon2id$v=19$m=65536,t=3,p=4$z0mkg5nIbHK+xkXeKiRHpg$JZz+QVqT4NSJpZvOilmO9oLLN4mVCuHMYyWaRJQc5RE",
       created_at: new Date(),
     },
   ];

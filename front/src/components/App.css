@@ -5,11 +5,38 @@
 }
 
 .geolonia-svg-map .prefecture:hover {
-  fill: red;
+  /* fill: red; */
+  stroke: orange;
+  stroke-width: 5px;
 }
 
 .geolonia-svg-map .boundary-line {
   stroke: #999999;
+}
+
+.geolonia-svg-map .clicked-pref {
+  stroke: orange;
+  stroke-width: 5px;
+}
+
+.geolonia-svg-map .rating-one {
+  fill: #c9ddf1;
+}
+
+.geolonia-svg-map .rating-two {
+  fill: #93b9e0;
+}
+
+.geolonia-svg-map .rating-three {
+  fill: #5e92cb;
+}
+
+.geolonia-svg-map .rating-four {
+  fill: #336aa5;
+}
+
+.geolonia-svg-map .rating-five {
+  fill: #18406f;
 }
 
 .rogo-image {
@@ -18,4 +45,29 @@
 
 .error-message {
   color: red;
+}
+
+.nonvisit-text {
+  color: #f7f7f7;
+  -webkit-text-stroke: 1px #000000;
+}
+.rating-one-text {
+  color: #c9ddf1;
+  -webkit-text-stroke: 1px #000000;
+}
+.rating-two-text {
+  color: #93b9e0;
+  -webkit-text-stroke: 1px #000000;
+}
+.rating-three-text {
+  color: #5e92cb;
+  -webkit-text-stroke: 1px #000000;
+}
+.rating-four-text {
+  color: #336aa5;
+  -webkit-text-stroke: 1px #000000;
+}
+.rating-five-text {
+  color: #18406f;
+  -webkit-text-stroke: 1px #000000;
 }

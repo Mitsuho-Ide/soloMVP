@@ -1,7 +1,7 @@
 const path = require("path");
 const express = require("express");
 const session = require("express-session");
-const bcrypt = require("bcrypt");
+const argon2 = require("argon2");
 const connectPgSimple = require("connect-pg-simple");
 const pg = require("pg");
 const db = require("./db");
@@ -54,7 +54,7 @@ app.use(
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
-      maxAge: 1000 * 60 * 5,
+      maxAge: 1000 * 60 * 60 * 24,
     },
   }),
 );
@@ -62,7 +62,7 @@ app.use(
 //登録
 app.post("/api/users/register", async (req, res) => {
   const plainPassword = req.body.password;
-  const hashedPassword = await bcrypt.hash(plainPassword, 12);
+  const hashedPassword = await argon2.hash(plainPassword);
 
   const users = await db("users").select("name");
   if (users.findIndex((user) => user.name === req.body.name) !== -1) {
@@ -86,6 +86,14 @@ app.post("/api/users/register", async (req, res) => {
 
     req.session.userId = insertedUser[0].id;
 
+    req.session.save((err) => {
+      if (err) {
+        return res.status(500).json({
+          message: "セッションの保存に失敗しました",
+        });
+      }
+    });
+
     res.status(201).json({
       message: "ログイン成功",
       id: insertedUser[0].id,
@@ -106,7 +114,7 @@ app.post("/api/users/login", async (req, res) => {
     });
   }
 
-  const isMatch = await bcrypt.compare(password, user.password_hash);
+  const isMatch = await argon2.verify(user.password_hash, password);
 
   if (!isMatch) {
     return res.status(401).json({
@@ -123,10 +131,17 @@ app.post("/api/users/login", async (req, res) => {
     }
 
     req.session.userId = user.id;
+    req.session.save((err) => {
+      if (err) {
+        return res.status(500).json({
+          message: "セッションの保存に失敗しました",
+        });
+      }
 
-    res.json({
-      message: "ログイン成功",
-      id: user.id,
+      res.json({
+        message: "ログイン成功",
+        id: user.id,
+      });
     });
   });
 });

@@ -1,9 +1,10 @@
-import { Button, ScrollArea, Table, Title } from "@mantine/core";
+import { Button, Rating, ScrollArea, Table, Title } from "@mantine/core";
 import { useEffect, useState } from "react";
 
 export function VisitedLists({
   visits,
   setIsChanged,
+  editId,
   setEditId,
   setSelectedPrefectureCode,
   setSelectedPrefectureName,
@@ -11,6 +12,9 @@ export function VisitedLists({
   setDate,
   setComment,
   userId,
+  setIsPrefClicked,
+  clickedPref,
+  setClickedPref,
 }) {
   const [deleteId, setDeleteId] = useState(-1);
 
@@ -39,6 +43,30 @@ export function VisitedLists({
     setRating(visit.rating);
     setDate(visit.visited_at);
     setComment(visit.memo);
+    setIsPrefClicked(true);
+    if (clickedPref !== "") {
+      clickedPref.classList.remove("clicked-pref");
+    }
+    const pref = document.querySelector(
+      `[data-code="${visit.prefectures_id}"]`,
+    );
+    pref.classList.add("clicked-pref");
+    setClickedPref(pref);
+  };
+
+  const prefectureDelete = (visit) => {
+    if (editId === visit.id) {
+      setEditId(-1);
+      setSelectedPrefectureCode(null);
+      setSelectedPrefectureName(null);
+      setRating(null);
+      setDate("");
+      setComment("");
+      setIsPrefClicked(false);
+      clickedPref.classList.remove("clicked-pref");
+      setClickedPref("");
+    }
+    setDeleteId(visit.id);
   };
 
   return (
@@ -64,7 +92,9 @@ export function VisitedLists({
                     onClick={() => prefectureEdit(visits[index])}
                   >
                     <Table.Td>{visit.japanese_name}</Table.Td>
-                    <Table.Td>{visit.rating}</Table.Td>
+                    <Table.Td>
+                      <Rating value={visit.rating} readOnly />
+                    </Table.Td>
                     <Table.Td>{visit.memo}</Table.Td>
                     <Table.Td>{visit.visited_at}</Table.Td>
                     <Table.Td>
@@ -72,7 +102,7 @@ export function VisitedLists({
                         color="gray"
                         onClick={(e) => {
                           e.stopPropagation();
-                          setDeleteId(visits[index].id);
+                          prefectureDelete(visits[index]);
                         }}
                       >
                         削除

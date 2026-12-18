@@ -29,6 +29,7 @@ export function AddList({
   comment,
   setComment,
   userId,
+  setIsPrefClicked,
 }) {
   const [isRegistratePushed, setIsRegistratePushed] = useState(false);
 
@@ -52,6 +53,7 @@ export function AddList({
       setIsChanged(true);
       setIsRegistratePushed(false);
       setEditId(-1);
+      setIsPrefClicked(false);
     };
 
     if (isRegistratePushed) {
@@ -99,6 +101,7 @@ export function AddList({
     setDate("");
     setComment("");
     setEditId(-1);
+    setIsPrefClicked(false);
   };
 
   return (

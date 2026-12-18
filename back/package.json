@@ -29,6 +29,7 @@
   },
   "homepage": "https://github.com/Mitsuho-Ide/soloMVP#readme",
   "dependencies": {
+    "argon2": "^0.45.3",
     "bcrypt": "^6.0.0",
     "connect-pg-simple": "^10.0.0",
     "crypto": "^1.0.1",
