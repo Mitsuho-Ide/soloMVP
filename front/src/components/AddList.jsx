@@ -32,6 +32,7 @@ export function AddList({
   setIsPrefClicked,
 }) {
   const [isRegistratePushed, setIsRegistratePushed] = useState(false);
+  const [addEditText, setAddEditText] = useState("訪問先追加");
 
   useEffect(() => {
     if (prefectures.length >= 1 && selectedPrefectureCode) {
@@ -94,6 +95,15 @@ export function AddList({
     }
   }, [isRegistratePushed]);
 
+  useEffect(() => {
+    console.log(editId);
+    if (editId === -1) {
+      setAddEditText("訪問先追加");
+    } else {
+      setAddEditText("訪問先編集");
+    }
+  }, [editId]);
+
   const cancelPrefecture = () => {
     setSelectedPrefectureName(null);
     setSelectedPrefectureCode(null);
@@ -108,50 +118,57 @@ export function AddList({
     <>
       {selectedPrefectureName ? (
         <div>
-          <Fieldset>
-            <Title order={2}>{selectedPrefectureName}</Title>
-            <Group grow>
-              <div>
-                <Title order={6}>訪問日</Title>
-                <DatePicker value={date} onChange={setDate} size="xs" />
-              </div>
-              <Stack justify="flex-start">
+          <Title order={3}>{addEditText}</Title>
+          <Fieldset radius="lg">
+            <Stack gap="xs">
+              <Title order={3}>{selectedPrefectureName}</Title>
+              <Group align="start" justify="left" gap="xl">
                 <div>
-                  <Title order={6}>評価</Title>
-                  <Rating
-                    label="評価"
-                    size="lg"
-                    value={rating}
-                    onChange={setRating}
-                  />
+                  <Title order={6}>訪問日</Title>
+                  <DatePicker value={date} onChange={setDate} size="xs" />
                 </div>
-                <Textarea
-                  label="コメント"
-                  placeholder="旅行の思い出を記入してください。"
-                  autosize
-                  minRows={5}
-                  value={comment}
-                  onChange={(e) => setComment(e.target.value)}
-                />
-              </Stack>
-            </Group>
-            <Group justify="flex-end">
-              <Button color="gray" onClick={cancelPrefecture}>
-                キャンセル
-              </Button>
-              <Button
-                color="orange"
-                onClick={() => setIsRegistratePushed(true)}
-              >
-                登録
-              </Button>
-            </Group>
+                <Stack justify="flex-start">
+                  <div>
+                    <Title order={6}>評価</Title>
+                    <Rating
+                      label="評価"
+                      size="lg"
+                      value={rating}
+                      onChange={setRating}
+                    />
+                  </div>
+                  <Textarea
+                    label="コメント"
+                    placeholder="旅行の思い出を記入してください。"
+                    autosize
+                    minRows={5}
+                    w="590"
+                    value={comment}
+                    onChange={(e) => setComment(e.target.value)}
+                  />
+                </Stack>
+              </Group>
+              <Group justify="flex-end">
+                <Button color="gray.5" onClick={cancelPrefecture}>
+                  キャンセル
+                </Button>
+                <Button
+                  color="orange.5"
+                  onClick={() => setIsRegistratePushed(true)}
+                >
+                  登録
+                </Button>
+              </Group>
+            </Stack>
           </Fieldset>
         </div>
       ) : (
-        <Paper maw={1000} withBorder radius="lg">
-          <Center h={300}>都道府県を選択してください。</Center>
-        </Paper>
+        <div>
+          <Title order={3}>{addEditText}</Title>
+          <Paper maw={1000} withBorder radius="lg">
+            <Center h={358}>都道府県を選択してください。</Center>
+          </Paper>
+        </div>
       )}
     </>
   );

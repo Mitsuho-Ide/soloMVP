@@ -85,6 +85,7 @@ export function Login({ setPageStatus, setUserId }) {
           />
           <Center>
             <Button
+              color="orange.5"
               onClick={() => {
                 setIsLoginClicked(true);
               }}
@@ -100,6 +101,7 @@ export function Login({ setPageStatus, setUserId }) {
         </Box>
         <Center>
           <Button
+            color="blue.5"
             onClick={() => {
               setPageStatus("registration");
             }}

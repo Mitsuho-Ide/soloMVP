@@ -72,8 +72,18 @@ export function VisitedLists({
   return (
     <div>
       <Title order={3}>訪問先リスト</Title>
-      <Table.ScrollContainer minWidth={300} maxHeight={300}>
-        <Table striped highlightOnHover withColumnBorders withTableBorder>
+      <Table.ScrollContainer
+        minWidth={300}
+        maxHeight={300}
+        bd="0.3px solid var(--mantine-color-default-border)"
+      >
+        <Table
+          striped
+          highlightOnHover
+          withColumnBorders
+          withTableBorder
+          stickyHeader
+        >
           <Table.Thead>
             <Table.Tr>
               <Table.Th>都道府県</Table.Th>
@@ -99,7 +109,7 @@ export function VisitedLists({
                     <Table.Td>{visit.visited_at}</Table.Td>
                     <Table.Td>
                       <Button
-                        color="gray"
+                        color="red.5"
                         onClick={(e) => {
                           e.stopPropagation();
                           prefectureDelete(visits[index]);

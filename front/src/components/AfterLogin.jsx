@@ -4,7 +4,7 @@ import { ArchivementRate } from "./ArchivementRate";
 import { Map } from "./Map";
 import { VisitedLists } from "./VisitedLists";
 import { useState } from "react";
-import { Center, Group, Text } from "@mantine/core";
+import { Center, Group, Stack, Text } from "@mantine/core";
 
 export function AfterLogin({ userId }) {
   const [map, setMap] = useState("");
@@ -74,7 +74,7 @@ export function AfterLogin({ userId }) {
 
   return (
     <div>
-      <Group>
+      <Group align="start" gap="xl">
         <div>
           <Map
             map={map}
@@ -85,9 +85,13 @@ export function AfterLogin({ userId }) {
             setIsPrefClicked={setIsPrefClicked}
             clickedPref={clickedPref}
             setClickedPref={setClickedPref}
+            setRating={setRating}
+            setDate={setDate}
+            setComment={setComment}
+            setEditId={setEditId}
           />
         </div>
-        <div>
+        <Stack>
           <AddList
             prefectures={prefectures}
             selectedPrefectureCode={selectedPrefectureCode}
@@ -122,7 +126,7 @@ export function AfterLogin({ userId }) {
             setClickedPref={setClickedPref}
           />
           <ArchivementRate visits={visits} />
-        </div>
+        </Stack>
       </Group>
     </div>
   );

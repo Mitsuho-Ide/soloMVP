@@ -11,6 +11,10 @@ export function Map({
   setIsPrefClicked,
   clickedPref,
   setClickedPref,
+  setRating,
+  setDate,
+  setComment,
+  setEditId,
 }) {
   useEffect(() => {
     setMap(mapSvg);
@@ -26,6 +30,10 @@ export function Map({
       pref.classList.add("clicked-pref");
       setIsPrefClicked(true);
       setSelectedPrefectureCode(Number(pref.dataset.code));
+      setRating(null);
+      setDate("");
+      setComment("");
+      setEditId(-1);
     }
   };
 

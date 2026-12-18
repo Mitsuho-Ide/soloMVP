@@ -46,7 +46,7 @@ export function ArchivementRate({ visits }) {
   }, [visits]);
 
   return (
-    <>
+    <div>
       <Title order={3}>地域別制覇率</Title>
       <Group>
         {allVisitsRatio !== null && (
@@ -87,6 +87,6 @@ export function ArchivementRate({ visits }) {
           </Group>
         )}
       </Group>
-    </>
+    </div>
   );
 }

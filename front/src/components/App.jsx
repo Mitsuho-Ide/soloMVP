@@ -4,7 +4,7 @@ import { AppTitle } from "./AppTitle";
 import { Login } from "./Login";
 import { Registration } from "./Registration";
 import { AfterLogin } from "./AfterLogin";
-import { Center, Text } from "@mantine/core";
+import { AppShell, Center, Text } from "@mantine/core";
 
 export function App() {
   const [pageStatus, setPageStatus] = useState("login");
@@ -30,26 +30,36 @@ export function App() {
 
   return (
     <>
-      <AppTitle
-        pageStatus={pageStatus}
-        setPageStatus={setPageStatus}
-        setUserId={setUserId}
-      />
-      {isLoading ? (
-        <Center>
-          <Text>Loading...</Text>
-        </Center>
-      ) : (
-        <div>
-          {pageStatus === "login" && (
-            <Login setPageStatus={setPageStatus} setUserId={setUserId} />
+      <AppShell padding="md" header={{ height: 60 }}>
+        <AppShell.Header px="md">
+          {" "}
+          <AppTitle
+            pageStatus={pageStatus}
+            setPageStatus={setPageStatus}
+            setUserId={setUserId}
+          />
+        </AppShell.Header>
+        <AppShell.Main>
+          {isLoading ? (
+            <Center>
+              <Text>Loading...</Text>
+            </Center>
+          ) : (
+            <div>
+              {pageStatus === "login" && (
+                <Login setPageStatus={setPageStatus} setUserId={setUserId} />
+              )}
+              {pageStatus === "registration" && (
+                <Registration
+                  setPageStatus={setPageStatus}
+                  setUserId={setUserId}
+                />
+              )}
+              {pageStatus === "afterLogin" && <AfterLogin userId={userId} />}
+            </div>
           )}
-          {pageStatus === "registration" && (
-            <Registration setPageStatus={setPageStatus} setUserId={setUserId} />
-          )}
-          {pageStatus === "afterLogin" && <AfterLogin userId={userId} />}
-        </div>
-      )}
+        </AppShell.Main>
+      </AppShell>
     </>
   );
 }

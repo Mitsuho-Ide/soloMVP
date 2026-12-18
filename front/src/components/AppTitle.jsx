@@ -25,22 +25,19 @@ export function AppTitle({ pageStatus, setPageStatus, setUserId }) {
   }, [isLogoutClicked]);
 
   return (
-    <Box pb={20}>
-      <header>
-        <Group justify="space-between" h="100%">
-          {/* <Title order={1}>あしあと47</Title> */}
-          <img src={rogoImg} className="rogo-image" />
-          {pageStatus === "afterLogin" && (
-            <Button
-              onClick={() => {
-                setIsLogoutClicked(true);
-              }}
-            >
-              Logout
-            </Button>
-          )}
-        </Group>
-      </header>
-    </Box>
+    <Group justify="space-between" h="100%">
+      {/* <Title order={1}>あしあと47</Title> */}
+      <img src={rogoImg} className="rogo-image" />
+      {pageStatus === "afterLogin" && (
+        <Button
+          color="blue.5"
+          onClick={() => {
+            setIsLogoutClicked(true);
+          }}
+        >
+          Logout
+        </Button>
+      )}
+    </Group>
   );
 }
